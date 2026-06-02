@@ -6,6 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CategoriaRepository extends JpaRepository<CategoriaModel, Long> {
-    // Aqui você poderia adicionar métodos como:
-    // List<CategoriaModel> findByNomeContainingIgnoreCase(String nome);
+    boolean existsByNomeIgnoreCase(String nome);
 }

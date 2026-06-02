@@ -1,6 +1,12 @@
 package br.com.fatec.catalogo.models;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 import java.io.Serializable;
 
@@ -11,15 +17,16 @@ public class UsuarioModel implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUsuario;
 
+    @NotBlank(message = "O username e obrigatorio.")
     @Column(unique = true, nullable = false)
     private String username;
 
+    @NotBlank(message = "A senha e obrigatoria.")
     @Column(nullable = false)
     private String password;
 
-    private String role; // Ex: ROLE_ADMIN, ROLE_USER
-
-    // Getters e Setters
+    @NotBlank(message = "O perfil de acesso e obrigatorio.")
+    private String role;
 
     public Long getIdUsuario() {
         return idUsuario;

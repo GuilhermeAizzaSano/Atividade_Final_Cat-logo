@@ -20,11 +20,21 @@ public class CategoriaService {
 
     public CategoriaModel buscarPorId(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Categoria não encontrada!"));
+                .orElseThrow(() -> new RuntimeException("Categoria nao encontrada!"));
     }
 
     @Transactional
     public void salvar(CategoriaModel categoria) {
+        if (categoria.getNome() == null || categoria.getNome().isBlank()) {
+            throw new IllegalArgumentException("O nome da categoria e obrigatorio.");
+        }
+
+        String nomeNormalizado = categoria.getNome().trim();
+        if (repository.existsByNomeIgnoreCase(nomeNormalizado)) {
+            throw new IllegalArgumentException("Ja existe uma categoria com este nome.");
+        }
+
+        categoria.setNome(nomeNormalizado);
         repository.save(categoria);
     }
 

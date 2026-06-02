@@ -17,17 +17,15 @@ public class DataSeeder implements CommandLineRunner {
     private PasswordEncoder passwordEncoder;
 
     @Override
-    public void run(String... args) throws Exception {
-        // Verifica se já existe algum usuário para não duplicar
+    public void run(String... args) {
         if (usuarioRepository.count() == 0) {
             UsuarioModel admin = new UsuarioModel();
             admin.setUsername("admin");
-            // A senha "admin123" será salva como um hash BCrypt
             admin.setPassword(passwordEncoder.encode("admin123"));
             admin.setRole("ROLE_ADMIN");
 
             usuarioRepository.save(admin);
-            System.out.println(">>> Usuário ADMIN criado com sucesso (admin / admin123)");
+            System.out.println(">>> Usuario ADMIN criado com sucesso (admin / admin123)");
         }
     }
 }

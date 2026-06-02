@@ -1,6 +1,11 @@
 package br.com.fatec.catalogo.models;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 import java.io.Serializable;
@@ -13,13 +18,11 @@ public class CategoriaModel implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCategoria;
 
-    @NotBlank(message = "O nome da categoria é obrigatório")
+    @NotBlank(message = "O nome da categoria e obrigatorio")
     private String nome;
 
     @OneToMany(mappedBy = "categoria")
     private List<ProdutoModel> produtos;
-
-    // Getters e Setters
 
     public Long getIdCategoria() {
         return idCategoria;

@@ -16,34 +16,43 @@ public class ProdutoService {
     private ProdutoRepository repository;
 
     public List<ProdutoModel> listarTodos() {
-
         return repository.findAll();
     }
-    // Resolve o Desafio 1
+
     public List<ProdutoModel> listarPorNome(String nome) {
         return repository.findByNomeContainingIgnoreCase(nome);
     }
 
     public ProdutoModel buscarPorId(long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Produto não encontrado: " + id));
+                .orElseThrow(() -> new IllegalArgumentException("Produto nao encontrado: " + id));
     }
 
     public List<ProdutoModel> listarPorCategoria(Long idCategoria) {
         return repository.findByCategoriaIdCategoria(idCategoria);
     }
 
-    // Resolve o Desafio 2
+    public List<ProdutoModel> listarAuditoria() {
+        return repository.findAllByOrderByDataAtualizacaoDesc();
+    }
+
     @Transactional
     public void salvar(ProdutoModel produto) {
-        // Regra: Não permitir duplicidade de nome em novos registros
-        if (produto.getIdProduto() == 0 && repository.existsByNome(produto.getNome())) {
-            throw new RuntimeException("Já existe um produto com este nome.");
+        if (produto.getNome() == null || produto.getNome().isBlank()) {
+            throw new IllegalArgumentException("O nome do produto e obrigatorio.");
         }
-        // --- ATUALIZAÇÃO DA DATA ---
-        // Toda vez que salvar (seja novo ou edição), a data será o momento atual
-        produto.setDataCadastro(LocalDateTime.now());
 
+        String nomeNormalizado = produto.getNome().trim();
+        if (produto.getIdProduto() == 0 && repository.existsByNome(nomeNormalizado)) {
+            throw new IllegalArgumentException("Ja existe um produto com este nome.");
+        }
+
+        if (produto.getQuantidade() == null || produto.getQuantidade() < 0) {
+            throw new IllegalArgumentException("A quantidade nao pode ser negativa.");
+        }
+
+        produto.setNome(nomeNormalizado);
+        produto.setDataAtualizacao(LocalDateTime.now());
         repository.save(produto);
     }
 

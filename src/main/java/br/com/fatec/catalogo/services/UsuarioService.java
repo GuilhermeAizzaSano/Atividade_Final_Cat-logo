@@ -18,7 +18,24 @@ public class UsuarioService {
 
     @Transactional
     public void salvar(UsuarioModel usuario) {
-        // Criptografa a senha antes de salvar no Postgres
+        if (usuario.getUsername() == null || usuario.getUsername().isBlank()) {
+            throw new IllegalArgumentException("O username e obrigatorio.");
+        }
+
+        if (usuario.getPassword() == null || usuario.getPassword().isBlank()) {
+            throw new IllegalArgumentException("A senha e obrigatoria.");
+        }
+
+        if (usuario.getRole() == null || usuario.getRole().isBlank()) {
+            throw new IllegalArgumentException("O perfil de acesso e obrigatorio.");
+        }
+
+        String usernameNormalizado = usuario.getUsername().trim();
+        if (repository.existsByUsernameIgnoreCase(usernameNormalizado)) {
+            throw new IllegalArgumentException("Ja existe um usuario com este username.");
+        }
+
+        usuario.setUsername(usernameNormalizado);
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         repository.save(usuario);
     }
